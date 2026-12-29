@@ -76,6 +76,25 @@ def test_defaults():
     )
 
 
+def test_scalar_choices_use_value_as_label():
+    F = make_form(a=SelectField(choices=[1, 2], coerce=int, default=1))
+    form = F()
+    assert form.a() == (
+        '<select id="a" name="a">'
+        '<option selected value="1">1</option>'
+        '<option value="2">2</option>'
+        "</select>"
+    )
+    assert form.validate()
+    assert list(form.a.iter_choices()) == [
+        Choice(1, 1, selected=True, render_kw={}),
+        Choice(2, 2, selected=False, render_kw={}),
+    ]
+    form = F(DummyPostData(a=["2"]))
+    assert form.validate()
+    assert '<option selected value="2">2</option>' in form.a()
+
+
 def test_with_data():
     form = F(DummyPostData(a=["btest"]))
     assert form.a.data == "btest"

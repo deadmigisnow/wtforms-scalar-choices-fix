@@ -104,9 +104,6 @@ class SelectChoice:
                 optgroup=optgroup,
             )
 
-        if isinstance(input, str):
-            return cls(value=input, optgroup=optgroup)
-
         if isinstance(input, tuple):
             if len(input) not in (2, 3):
                 raise ValueError(
@@ -114,6 +111,8 @@ class SelectChoice:
                     f"got {len(input)}"
                 )
             return cls(*input, optgroup=optgroup)
+
+        return cls(value=input, optgroup=optgroup)
 
 
 def _has_custom_str(enum_cls):
